@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import me.micahcode.basicpvp.BasicPvPConfig;
 import me.micahcode.basicpvp.Particles;
 import me.micahcode.basicpvp.fight.FightTracker;
+import me.micahcode.basicpvp.server.ServerChannel;
 import me.micahcode.basicpvp.shield.ShieldTracker;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
@@ -15,6 +16,7 @@ import net.minecraft.network.protocol.game.ClientboundCooldownPacket;
 import net.minecraft.network.protocol.game.ClientboundDamageEventPacket;
 import net.minecraft.network.protocol.game.ClientboundEntityEventPacket;
 import net.minecraft.network.protocol.game.ClientboundExplodePacket;
+import net.minecraft.network.protocol.game.ClientboundLoginPacket;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.random.WeightedList;
@@ -31,6 +33,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class ClientPacketListenerMixin {
     @Shadow
     private ClientLevel level;
+
+    @Inject(method = "<init>", at = @At("TAIL"))
+    private void basicpvp$newConnection(CallbackInfo ci) {
+        ServerChannel.reset();
+    }
+
+    @Inject(method = "handleLogin", at = @At("TAIL"))
+    private void basicpvp$joined(ClientboundLoginPacket packet, CallbackInfo ci) {
+        ServerChannel.register((ClientPacketListener) (Object) this);
+    }
 
     @Inject(method = "handleSoundEvent", at = @At("TAIL"))
     private void basicpvp$shieldBreakSound(ClientboundSoundPacket packet, CallbackInfo ci) {

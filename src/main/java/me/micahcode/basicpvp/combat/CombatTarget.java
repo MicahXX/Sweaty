@@ -1,5 +1,6 @@
 package me.micahcode.basicpvp.combat;
 
+import me.micahcode.basicpvp.server.ServerRules;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -14,6 +15,7 @@ public final class CombatTarget {
 
     /** What a hit would land on right now. Never an invisible one, that would give them away. */
     public static @Nullable Entity get() {
+        if (ServerRules.REACH.isBlocked()) return null;
         Minecraft minecraft = Minecraft.getInstance();
         Entity target = minecraft.crosshairPickEntity;
         if (minecraft.player == null || target == null || !isFightable(target) || !target.isAlive()) return null;

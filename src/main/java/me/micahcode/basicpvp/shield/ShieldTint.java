@@ -3,6 +3,7 @@ package me.micahcode.basicpvp.shield;
 import me.micahcode.basicpvp.BasicPvPConfig;
 import me.micahcode.basicpvp.Colors;
 import me.micahcode.basicpvp.OtherMods;
+import me.micahcode.basicpvp.server.ServerRules;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
@@ -16,6 +17,7 @@ public final class ShieldTint {
     private static float previewCooldown;
     private static boolean previewing;
     private static int color = Colors.WHITE;
+    private static float gray;
 
     private ShieldTint() {
     }
@@ -42,11 +44,24 @@ public final class ShieldTint {
     }
 
     public static void begin() {
-        color = previewing ? colorFor(false, previewCooldown) : holder == null ? Colors.WHITE : colorFor(holder);
+        if (previewing) look(false, previewCooldown);
+        else if (holder != null && isShown(holder)) {
+            look(holder instanceof LocalPlayer, ShieldTracker.cooldown(holder, Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(true)));
+        }
+    }
+
+    private static void look(boolean own, float cooldown) {
+        color = colorFor(own, cooldown);
+        gray = grayFor(own, cooldown);
     }
 
     public static void end() {
         color = Colors.WHITE;
+        gray = 0;
+    }
+
+    public static float gray() {
+        return gray;
     }
 
     public static int apply(int original) {
@@ -58,17 +73,23 @@ public final class ShieldTint {
         return result;
     }
 
-    private static int colorFor(Player player) {
-        if (OtherMods.SHIELD_STATUS.goesFirst()) return Colors.WHITE;
-        float cooldown = ShieldTracker.cooldown(player, Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(true));
-        return colorFor(player instanceof LocalPlayer, cooldown);
+    private static boolean isShown(Player player) {
+        return !OtherMods.SHIELD_STATUS.goesFirst() && (player instanceof LocalPlayer || !ServerRules.OTHER_SHIELDS.isBlocked());
     }
 
     public static int colorFor(boolean own, float cooldown) {
         if (!(own ? BasicPvPConfig.OWN_SHIELD : BasicPvPConfig.OTHER_SHIELDS).pending()) return Colors.WHITE;
         int ready = BasicPvPConfig.SHIELD_COLOR_READY.pending() ? Colors.solid(BasicPvPConfig.SHIELD_READY.pending()) : Colors.WHITE;
         int disabled = Colors.solid(BasicPvPConfig.SHIELD_DISABLED.pending());
-        int tint = cooldown <= 0 ? ready : BasicPvPConfig.SHIELD_FADE.pending() ? Colors.mix(ready, disabled, cooldown) : disabled;
+        int tint = cooldown <= 0 ? ready : BasicPvPConfig.SHIELD_FADE.pending() ? Colors.blend(ready, disabled, cooldown) : disabled;
         return Colors.mix(Colors.WHITE, tint, BasicPvPConfig.SHIELD_STRENGTH.pending().floatValue());
+    }
+
+    /** How much of the shield's own color goes away so the tint stays bright. */
+    public static float grayFor(boolean own, float cooldown) {
+        if (!(own ? BasicPvPConfig.OWN_SHIELD : BasicPvPConfig.OTHER_SHIELDS).pending()) return 0;
+        float strength = BasicPvPConfig.SHIELD_STRENGTH.pending().floatValue();
+        if (BasicPvPConfig.SHIELD_COLOR_READY.pending()) return strength;
+        return cooldown <= 0 ? 0 : BasicPvPConfig.SHIELD_FADE.pending() ? strength * cooldown * cooldown : strength;
     }
 }

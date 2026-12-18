@@ -3,7 +3,6 @@ package me.micahcode.basicpvp.config;
 import me.micahcode.basicpvp.Colors;
 import me.micahcode.basicpvp.shield.ShieldTint;
 import me.micahcode.soloconfiglib.api.gui.Draw;
-import me.micahcode.soloconfiglib.api.gui.Rect;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.LightTexture;
@@ -165,7 +164,7 @@ final class PreviewPlayer {
         pose.popMatrix();
         if (shieldCooldown < 0) return;
         int shield = Math.round(18 * pixel);
-        Previews.plate(d, Math.round(centerX + 6 * pixel), Math.round(feet - 25 * pixel), shield, 1, ShieldTint.colorFor(false, shieldCooldown));
+        Previews.plate(d, Math.round(centerX + 6 * pixel), Math.round(feet - 25 * pixel), shield, 1, false, shieldCooldown);
     }
 
     private void part(Draw d, Identifier texture, int x, int y, int u, int v, int width, int height) {

@@ -5,10 +5,13 @@ import me.micahcode.basicpvp.BasicPvPConfig.HideParticles;
 import me.micahcode.basicpvp.Colors;
 import me.micahcode.basicpvp.combat.Crosshair;
 import me.micahcode.basicpvp.combat.Hitboxes;
+import me.micahcode.basicpvp.fight.PopTag;
 import me.micahcode.basicpvp.hud.EffectTimers;
 import me.micahcode.basicpvp.hud.FoodHud;
 import me.micahcode.basicpvp.hud.FoodTooltip;
 import me.micahcode.basicpvp.hud.HudElement;
+import me.micahcode.basicpvp.hud.ShieldCountdown;
+import me.micahcode.basicpvp.shield.ShieldTexture;
 import me.micahcode.basicpvp.shield.ShieldTint;
 import me.micahcode.soloconfiglib.api.gui.Draw;
 import me.micahcode.soloconfiglib.api.gui.Rect;
@@ -25,11 +28,10 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-import java.util.Locale;
 import java.util.function.Supplier;
 
 public final class Previews {
-    private static final Identifier SHIELD = Identifier.withDefaultNamespace("textures/entity/shield_base_nopattern.png");
+    private static final Identifier SHIELD = Identifier.withDefaultNamespace("entity/shield_base_nopattern");
     private static final Identifier EFFECT_BOX = Identifier.withDefaultNamespace("hud/effect_background");
     private static final Identifier FOOD_EMPTY = Identifier.withDefaultNamespace("hud/food_empty");
     private static final Identifier FOOD_HALF = Identifier.withDefaultNamespace("hud/food_half");
@@ -48,6 +50,7 @@ public final class Previews {
             people(d, area, millis, BasicPvPConfig.TOTEM_PARTICLES.pending(), true));
     public static final Scene EXPLOSION = new Scene(0.5, Previews::explosion);
 
+    public static final Scene POPS = new Scene(0.68, Previews::pops);
     public static final Scene CROSSHAIR = new Scene(0.62, Previews::crosshair);
     public static final Scene HITBOX = new Scene(0.7, Previews::hitbox);
 
@@ -100,17 +103,17 @@ public final class Previews {
         float turned = (float) Math.cos(Math.toRadians(BasicPvPConfig.SHIELD_SIDE.pending() * 0.9));
         float x = area.x() + area.width() * (blocking ? 0.34f : 0.2f);
         float y = area.y() + area.height() * ((blocking ? 0.4f : 0.6f) - height / 100f);
-        plate(d, Math.round(x), Math.round(y), area.height() * 0.95f * size, turned, ShieldTint.colorFor(true, cooldown));
+        plate(d, Math.round(x), Math.round(y), area.height() * 0.95f * size, turned, true, cooldown);
 
-        if (cooldown > 0 && BasicPvPConfig.SHIELD_COUNTDOWN.pending()) {
-            String text = String.format(Locale.ROOT, "%.1f", cooldown * 5);
-            d.text(text, area.centerX() - d.font().width(text) / 2, area.centerY() + 7, Colors.solid(BasicPvPConfig.SHIELD_DISABLED.pending()), true);
+        if (BasicPvPConfig.SHIELD_COUNTDOWN.pending()) {
+            ShieldCountdown.draw(d.graphics(), area.centerX(), area.centerY() + 10, cooldown * 5, cooldown, time < 7000 ? ShieldCountdown.READY_MS : time - 7000);
         }
     }
 
-    static void plate(Draw d, int centerX, int top, float height, float turned, int color) {
+    static void plate(Draw d, int centerX, int top, float height, float turned, boolean own, float cooldown) {
         int width = Math.max(2, Math.round(height * 12 / 22 * turned));
-        d.graphics().blit(RenderPipelines.GUI_TEXTURED, SHIELD, centerX - width / 2, top, 1, 1, width, Math.round(height), 12, 22, 64, 64, color);
+        d.graphics().blit(RenderPipelines.GUI_TEXTURED, ShieldTexture.get(SHIELD, ShieldTint.grayFor(own, cooldown)), centerX - width / 2, top, 1, 1,
+                width, Math.round(height), 12, 22, 64, 64, ShieldTint.colorFor(own, cooldown));
     }
 
     private static void totem(Draw d, Rect area, long millis) {
@@ -182,17 +185,21 @@ public final class Previews {
         int y = area.y() + area.height() * 9 / 20;
         int youX = area.x() + area.width() / 4;
         int enemyX = area.x() + area.width() * 3 / 4;
-        person(d, area, false, "basicpvp.preview.you", youX);
-        person(d, area, true, "basicpvp.preview.enemy", enemyX);
+        person(d, area, false, Component.translatable("basicpvp.preview.you"), youX);
+        person(d, area, true, Component.translatable("basicpvp.preview.enemy"), enemyX);
         if (hidden == HideParticles.SHOW) particles(d, youX, y + size / 2, size, millis, totem);
         if (hidden != HideParticles.HIDE_ALL) particles(d, enemyX, y + size / 2, size, millis + 700, totem);
     }
 
-    private static void person(Draw d, Rect area, boolean enemy, String name, int centerX) {
+    private static void pops(Draw d, Rect area, long millis) {
+        Component name = Component.translatable("basicpvp.preview.enemy");
+        person(d, area, true, BasicPvPConfig.POP_TAG.pending() ? PopTag.add(name, 3, Colors.RED) : name, area.x() + area.width() / 2);
+    }
+
+    private static void person(Draw d, Rect area, boolean enemy, Component text, int centerX) {
         int height = area.height() * 7 / 10;
         int feet = area.bottom() - area.height() / 16;
         new PreviewPlayer(enemy, centerX, feet, height).turned(enemy ? -15 : 15).draw(d);
-        Component text = Component.translatable(name);
         int left = centerX - d.font().width(text) / 2;
         int top = feet - height - 12;
         d.fill(left - 2, top - 1, left + d.font().width(text) + 1, top + 9, 0x60000000);

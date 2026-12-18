@@ -5,6 +5,7 @@ import me.micahcode.basicpvp.BasicPvPConfig;
 import me.micahcode.basicpvp.BasicPvPConfig.CrosshairShape;
 import me.micahcode.basicpvp.Colors;
 import me.micahcode.basicpvp.OtherMods;
+import me.micahcode.basicpvp.server.ServerRules;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -24,7 +25,7 @@ public final class Crosshair {
     public static boolean draw(GuiGraphics graphics, int x, int y) {
         if (OtherMods.CROSSHAIR.goesFirst()) return false;
         boolean onTarget = CombatTarget.get() != null;
-        if (!onTarget && BasicPvPConfig.CROSSHAIR_HIDE.pending() && !isNeeded()) return true;
+        if (!onTarget && BasicPvPConfig.CROSSHAIR_HIDE.pending() && !ServerRules.REACH.isBlocked() && !isNeeded()) return true;
         return draw(graphics, x, y, onTarget, CombatTarget.isHitCharged());
     }
 
@@ -33,14 +34,26 @@ public final class Crosshair {
         CrosshairShape shape = (colored ? BasicPvPConfig.CROSSHAIR_TARGET_SHAPE : BasicPvPConfig.CROSSHAIR_SHAPE).pending();
         if (shape == CrosshairShape.CUSTOM && !hasDrawing()) shape = CrosshairShape.VANILLA;
         if (!colored) {
-            if (shape == CrosshairShape.VANILLA) return false;
-            draw(graphics, RenderPipelines.CROSSHAIR, shape, x, y, Colors.WHITE);
+            int color = Colors.solid(BasicPvPConfig.CROSSHAIR_COLOR.pending());
+            if (shape == CrosshairShape.VANILLA && color == Colors.WHITE && BasicPvPConfig.CROSSHAIR_SIZE.pending() == 1) return false;
+            drawSized(graphics, color == Colors.WHITE ? RenderPipelines.CROSSHAIR : RenderPipelines.GUI_TEXTURED, shape, x, y, color);
             return true;
         }
         boolean waiting = BasicPvPConfig.CROSSHAIR_CHARGE.pending() && !charged;
         int color = (waiting ? BasicPvPConfig.CROSSHAIR_WAIT_COLOR : BasicPvPConfig.CROSSHAIR_TARGET_COLOR).pending();
-        draw(graphics, RenderPipelines.GUI_TEXTURED, shape, x, y, Colors.solid(color));
+        drawSized(graphics, RenderPipelines.GUI_TEXTURED, shape, x, y, Colors.solid(color));
         return true;
+    }
+
+    private static void drawSized(GuiGraphics graphics, RenderPipeline pipeline, CrosshairShape shape, int x, int y, int color) {
+        float size = BasicPvPConfig.CROSSHAIR_SIZE.pending().floatValue();
+        float middle = CrosshairDrawing.SIZE / 2f;
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(x + middle, y + middle);
+        graphics.pose().scale(size, size);
+        graphics.pose().translate(-middle, -middle);
+        draw(graphics, pipeline, shape, 0, 0, color);
+        graphics.pose().popMatrix();
     }
 
     public static void draw(GuiGraphics graphics, RenderPipeline pipeline, CrosshairShape shape, int x, int y, int color) {

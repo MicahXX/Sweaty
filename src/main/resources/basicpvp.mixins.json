@@ -6,8 +6,10 @@
   "client": [
     "BannerRendererMixin",
     "ClientPacketListenerMixin",
+    "CustomPacketPayloadCodecMixin",
     "DebugRendererMixin",
     "EntityHitboxDebugRendererMixin",
+    "EntityRendererMixin",
     "GuiMixin",
     "ItemInHandRendererMixin",
     "ItemStackMixin",

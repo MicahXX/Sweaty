@@ -70,6 +70,10 @@ public final class ShieldTracker {
         return player.getCooldowns().getCooldownPercent(shield, partialTick) * duration / 20f;
     }
 
+    public static boolean holdsShield(Player player) {
+        return !shield(player).isEmpty();
+    }
+
     private static ItemStack shield(Player player) {
         if (player.getOffhandItem().has(DataComponents.BLOCKS_ATTACKS)) return player.getOffhandItem();
         if (player.getMainHandItem().has(DataComponents.BLOCKS_ATTACKS)) return player.getMainHandItem();

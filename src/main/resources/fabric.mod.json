@@ -20,6 +20,7 @@
   ],
   "depends": {
     "fabricloader": ">=${loader}",
+    "fabric-api": "*",
     "minecraft": "${minecraft}",
     "java": ">=${java}",
     "soloconfiglib": ">=${scl}"

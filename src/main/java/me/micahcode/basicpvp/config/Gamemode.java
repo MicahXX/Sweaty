@@ -53,7 +53,6 @@ public enum Gamemode {
             BasicPvPConfig.ARMOR.enabled().setPending(true);
             BasicPvPConfig.ARROWS.enabled().setPending(arrows);
             BasicPvPConfig.POTIONS.enabled().setPending(potions);
-            BasicPvPConfig.TOTEMS.enabled().setPending(totems);
             BasicPvPConfig.TOTEM_WARNING.enabled().setPending(totems);
             BasicPvPConfig.ITEMS.enabled().setPending(!items.isEmpty());
             if (!items.isEmpty()) BasicPvPConfig.ITEM_LIST.setPending(items);
@@ -68,7 +67,6 @@ public enum Gamemode {
         return BasicPvPConfig.ARMOR.enabled().pending()
                 && BasicPvPConfig.ARROWS.enabled().pending() == arrows
                 && BasicPvPConfig.POTIONS.enabled().pending() == potions
-                && BasicPvPConfig.TOTEMS.enabled().pending() == totems
                 && BasicPvPConfig.TOTEM_WARNING.enabled().pending() == totems
                 && BasicPvPConfig.ITEMS.enabled().pending() == !items.isEmpty()
                 && (items.isEmpty() || BasicPvPConfig.ITEM_LIST.pending().equals(items));

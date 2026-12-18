@@ -5,12 +5,9 @@ import me.micahcode.basicpvp.BasicPvPConfig.ArmorText;
 import me.micahcode.basicpvp.BasicPvPConfig.HudStyle;
 import me.micahcode.basicpvp.Colors;
 import me.micahcode.basicpvp.OtherMods;
-import me.micahcode.basicpvp.fight.Fight;
-import me.micahcode.basicpvp.fight.FightTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Util;
@@ -25,7 +22,6 @@ import net.minecraft.world.item.alchemy.Potions;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 import java.util.function.BiFunction;
 import java.util.function.Predicate;
 
@@ -43,13 +39,10 @@ public final class HudElements {
             Cell.count(PotionContents.createItemStack(Items.SPLASH_POTION, Potions.STRONG_SWIFTNESS), 2)));
     public static final HudElement ITEMS = new CellHud("items", BasicPvPConfig.ITEMS, HudElements::slots, () -> false,
             () -> items(player()), HudElements::sampleItems);
-    public static final HudElement TOTEMS = new CellHud("totems", BasicPvPConfig.TOTEMS, () -> false, () -> false,
-            () -> totems(player()), () -> List.of(Cell.count(new ItemStack(Items.TOTEM_OF_UNDYING), 5),
-            Cell.face(DefaultPlayerSkin.get(new UUID(0, 0)), "-2", Colors.WHITE), Cell.face(DefaultPlayerSkin.get(new UUID(0, 5)), "-3", Colors.RED)));
     public static final HudElement TOTEM_WARNING = new TotemWarning(BasicPvPConfig.TOTEM_WARNING);
     public static final HudElement DAMAGE = new DamageHud(BasicPvPConfig.DAMAGE);
     public static final HudElement RECAP = new RecapHud(BasicPvPConfig.RECAP);
-    public static final List<HudElement> ALL = List.of(ARMOR, ARROWS, POTIONS, ITEMS, TOTEMS, TOTEM_WARNING, DAMAGE, RECAP);
+    public static final List<HudElement> ALL = List.of(ARMOR, ARROWS, POTIONS, ITEMS, TOTEM_WARNING, DAMAGE, RECAP);
 
     private HudElements() {
     }
@@ -90,11 +83,11 @@ public final class HudElements {
     private static Cell armorCell(ItemStack stack) {
         if (!stack.isDamageableItem()) return Cell.label(stack, "", Colors.WHITE);
         ArmorText style = BasicPvPConfig.ARMOR_TEXT.pending();
-        if (style == ArmorText.BAR) return Cell.label(stack, "", Colors.WHITE);
-        int left = stack.getMaxDamage() - stack.getDamageValue();
+                int left = stack.getMaxDamage() - stack.getDamageValue();
         int percent = Math.max(1, Math.round(left * 100f / stack.getMaxDamage()));
         boolean low = percent <= BasicPvPConfig.ARMOR_WARN.pending();
         int color = !low ? Colors.solid(stack.getBarColor()) : Util.getMillis() / 250 % 2 == 0 ? Colors.RED : Colors.WHITE;
+        if (style == ArmorText.BAR) return Cell.label(stack, "", low ? color : Colors.WHITE);
         // "100%" is wider than a slot
         String text = style == ArmorText.NUMBER ? String.valueOf(left) : percent == 100 && slots() ? "100" : percent + "%";
         return Cell.label(stack, text, color);
@@ -136,19 +129,6 @@ public final class HudElements {
         List<Cell> cells = new ArrayList<>();
         for (int i = 0; i < items.size(); i++) cells.add(Cell.count(new ItemStack(items.get(i)), 16 - i * 3 % 16));
         return cells.isEmpty() ? List.of(Cell.count(new ItemStack(Items.GOLDEN_APPLE), 8)) : cells;
-    }
-
-    private static List<Cell> totems(LocalPlayer player) {
-        int own = count(player, Items.TOTEM_OF_UNDYING);
-        int ownPops = FightTracker.pops(player.getUUID());
-        Fight fight = FightTracker.current();
-        int enemyPops = fight == null ? 0 : FightTracker.pops(fight.uuid());
-        if (own == 0 && ownPops == 0 && enemyPops == 0) return List.of();
-        List<Cell> cells = new ArrayList<>();
-        cells.add(Cell.count(new ItemStack(Items.TOTEM_OF_UNDYING), own));
-        if (ownPops > 0) cells.add(Cell.face(player.getSkin(), "-" + ownPops, Colors.WHITE));
-        if (enemyPops > 0) cells.add(Cell.face(fight.skin(), "-" + enemyPops, Colors.RED));
-        return cells;
     }
 
     private static List<Cell> kinds(Inventory inventory, Predicate<ItemStack> filter, BiFunction<ItemStack, Integer, Cell> cell) {

@@ -21,7 +21,6 @@ import java.util.UUID;
 /** Servers say who hit whom but not how hard, so the damage comes from how the health changes right after. */
 public final class FightTracker {
     private static final long FIGHT_TIMEOUT_MS = 12_000;
-    private static final long POPS_FORGOTTEN_MS = 120_000;
     private static final int WATCH_TICKS = 6;
     private static final int POP_PAUSE_TICKS = 2;
 
@@ -184,7 +183,12 @@ public final class FightTracker {
 
     public static int pops(UUID player) {
         Pops pops = POPS.get(player);
-        return pops == null || Util.getMillis() - pops.lastAt > POPS_FORGOTTEN_MS ? 0 : pops.count;
+        return pops == null ? 0 : pops.count;
+    }
+
+    public static long sincePop(UUID player) {
+        Pops pops = POPS.get(player);
+        return pops == null ? Long.MAX_VALUE : Util.getMillis() - pops.lastAt;
     }
 
     /** 0 if you haven't popped in this life. */
@@ -194,6 +198,10 @@ public final class FightTracker {
 
     public static @Nullable Fight lastFight() {
         return recap;
+    }
+
+    public static long recapAge() {
+        return Util.getMillis() - recapAt;
     }
 
     public static @Nullable Fight recap(int seconds) {

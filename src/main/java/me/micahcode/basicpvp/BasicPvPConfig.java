@@ -10,6 +10,7 @@ import me.micahcode.basicpvp.config.Previews;
 import me.micahcode.basicpvp.hud.HudEditScreen;
 import me.micahcode.basicpvp.hud.HudElements;
 import me.micahcode.basicpvp.hud.Place;
+import me.micahcode.basicpvp.server.ServerRules;
 import me.micahcode.soloconfiglib.api.Category;
 import me.micahcode.soloconfiglib.api.Entry;
 import me.micahcode.soloconfiglib.api.Group;
@@ -28,6 +29,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.Locale;
@@ -52,6 +54,18 @@ public final class BasicPvPConfig {
 
     public enum CrosshairShape {
         VANILLA, SMALL_PLUS, PLUS, OPEN, SMALL_OPEN, OPEN_DOT, THICK, DOT, SMALL_DOT, X, TARGET, CIRCLE, CIRCLE_DOT, DIAMOND, CORNERS, ARROW, CUSTOM
+    }
+
+    public enum PopSide { RIGHT, LEFT }
+
+    public enum PopSeparator {
+        NONE(""), LINE("|"), DOT("\u2022"), SLASH("/"), ARROW("\u00BB");
+
+        public final String text;
+
+        PopSeparator(String text) {
+            this.text = text;
+        }
     }
 
     public enum HitboxShow { F3_B, ALWAYS }
@@ -141,6 +155,8 @@ public final class BasicPvPConfig {
     public static final CustomOption<CrosshairShape> CROSSHAIR_SHAPE = CROSSHAIR.add(CrosshairPicker.option("crosshairShape"));
     public static final CustomOption<String> CROSSHAIR_DRAWING = CROSSHAIR.add(
             new CustomOption<>("crosshairDrawing", CrosshairDrawing.EMPTY, CrosshairDrawing.CODEC, CrosshairPicker.DrawButton::new));
+    public static final ColorOption CROSSHAIR_COLOR = CROSSHAIR.color("crosshairColor", 0xFFFFFF);
+    public static final NumberOption<Double> CROSSHAIR_SIZE = CROSSHAIR.slider("crosshairSize", 1.0, 0.5, 2.0).step(0.25).percent();
     public static final BooleanOption CROSSHAIR_HIDE = CROSSHAIR.toggle("crosshairHide", false);
     public static final BooleanOption CROSSHAIR_TARGET = CROSSHAIR.toggle("crosshairTarget", false);
     public static final CustomOption<CrosshairShape> CROSSHAIR_TARGET_SHAPE = CROSSHAIR.add(CrosshairPicker.option("crosshairTargetShape"))
@@ -171,14 +187,16 @@ public final class BasicPvPConfig {
     public static final ColorOption DAMAGE_DEALT_COLOR = DAMAGE_HUD.color("damageDealtColor", 0xFFD24A);
     public static final ColorOption DAMAGE_TAKEN_COLOR = DAMAGE_HUD.color("damageTakenColor", 0xFF5555);
     public static final Place DAMAGE = place(DAMAGE_HUD, "damage", DAMAGE_ENABLED, 0.58, 0.45, null);
-    private static final Group TOTEMS_HUD = FIGHTS.group("totemsHud");
-    public static final Place TOTEMS = place(TOTEMS_HUD, "totems", TOTEMS_HUD.toggle("totemsHud", true), 0.01, 0.65, null);
+    private static final Group POPS = FIGHTS.group("pops");
+    public static final BooleanOption POP_TAG = POPS.toggle("popTag", true);
+    public static final ChoiceOption<PopSide> POP_SIDE = POPS.choice("popSide", PopSide.RIGHT).visibleWhen(POP_TAG);
+    public static final ChoiceOption<PopSeparator> POP_SEPARATOR = POPS.choice("popSeparator", PopSeparator.NONE).visibleWhen(POP_TAG);
     private static final Group TOTEM_WARNING_HUD = FIGHTS.group("totemWarningHud");
     public static final Place TOTEM_WARNING = place(TOTEM_WARNING_HUD, "totemWarning", TOTEM_WARNING_HUD.toggle("totemWarningHud", true), 0.5, 0.64, null);
     private static final Group RECAP_HUD = FIGHTS.group("recapHud");
     public static final BooleanOption RECAP_ENABLED = RECAP_HUD.toggle("recapHud", false);
     public static final NumberOption<Integer> RECAP_SECONDS = RECAP_HUD.slider("recapSeconds", 8, 3, 30).unit("s");
-    public static final Place RECAP = place(RECAP_HUD, "recap", RECAP_ENABLED, 0.99, 0.4, null);
+    public static final Place RECAP = place(RECAP_HUD, "recap", RECAP_ENABLED, 0.99, 0.3, null);
 
     private static final Category CLUTTER = CONFIG.category("clutter").name(Labels.item("blaze_powder", "category.clutter"));
     private static final Group FIRE = CLUTTER.group("fire");
@@ -219,7 +237,7 @@ public final class BasicPvPConfig {
         preview(POTIONS_HUD, Previews.hud(() -> HudElements.POTIONS, 0.3));
         preview(ITEMS_HUD, Previews.hud(() -> HudElements.ITEMS, 0.3));
         preview(DAMAGE_HUD, Previews.hud(() -> HudElements.DAMAGE, 0.4));
-        preview(TOTEMS_HUD, Previews.hud(() -> HudElements.TOTEMS, 0.3));
+        preview(POPS, Previews.POPS);
         preview(TOTEM_WARNING_HUD, Previews.hud(() -> HudElements.TOTEM_WARNING, 0.3));
         preview(RECAP_HUD, Previews.hud(() -> HudElements.RECAP, 0.62));
         ARMOR_HUD.entries().forEach(entry -> yieldTo(OtherMods.ARMOR_HUD, entry));
@@ -238,6 +256,14 @@ public final class BasicPvPConfig {
         }
         EFFECTS.entries().forEach(entry -> yieldTo(OtherMods.EFFECT_TIMERS, entry));
         FOOD.entries().forEach(entry -> yieldTo(OtherMods.FOOD_INFO, entry));
+
+        blockable(OTHER_SHIELDS, ServerRules.OTHER_SHIELDS, OtherMods.SHIELD_STATUS);
+        blockable(CROSSHAIR_TARGET, ServerRules.REACH, OtherMods.CROSSHAIR);
+        blockable(HITBOX_TARGET, ServerRules.REACH, OtherMods.HITBOXES);
+        blockable(HITBOXES, ServerRules.HITBOXES, OtherMods.HITBOXES);
+        blockable(POP_TAG, ServerRules.ENEMY_POPS, null);
+        blockable(DAMAGE_ENABLED, ServerRules.DAMAGE, null);
+        blockable(RECAP_ENABLED, ServerRules.RECAP, null);
     }
 
     private BasicPvPConfig() {
@@ -272,5 +298,11 @@ public final class BasicPvPConfig {
 
     private static void yieldTo(OtherMods feature, Entry<?> entry) {
         if (feature.isInstalled()) entry.enabledWhen(() -> !feature.goesFirst(), feature.reason());
+    }
+
+    private static void blockable(Entry<?> entry, ServerRules rule, @Nullable OtherMods feature) {
+        boolean installed = feature != null && feature.isInstalled();
+        entry.enabledWhen(() -> !rule.isBlocked() && !(installed && feature.goesFirst()),
+                installed ? feature.reason() : Component.translatable("basicpvp.server.reason"));
     }
 }

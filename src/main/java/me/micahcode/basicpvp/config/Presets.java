@@ -51,7 +51,7 @@ public enum Presets {
             put(BasicPvPConfig.TOTEM_PARTICLES, HideParticles.HIDE_ALL);
             put(BasicPvPConfig.ARMOR.enabled(), false);
             put(BasicPvPConfig.ARROWS.enabled(), false);
-            put(BasicPvPConfig.TOTEMS.enabled(), false);
+            put(BasicPvPConfig.POP_TAG, false);
             put(BasicPvPConfig.TOTEM_WARNING.enabled(), false);
             put(BasicPvPConfig.CROSSHAIR_SHAPE, CrosshairShape.DOT);
         }

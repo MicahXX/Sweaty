@@ -4,6 +4,7 @@ import me.micahcode.basicpvp.BasicPvPConfig;
 import me.micahcode.basicpvp.BasicPvPConfig.HitboxShow;
 import me.micahcode.basicpvp.Colors;
 import me.micahcode.basicpvp.OtherMods;
+import me.micahcode.basicpvp.server.ServerRules;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
@@ -24,7 +25,7 @@ public final class Hitboxes {
     }
 
     public static boolean replacesVanilla() {
-        return BasicPvPConfig.HITBOXES.get() && !OtherMods.HITBOXES.goesFirst();
+        return BasicPvPConfig.HITBOXES.get() && !OtherMods.HITBOXES.goesFirst() && !ServerRules.HITBOXES.isBlocked();
     }
 
     /** For the always on setting, with F3 + B vanilla goes through the entities itself. */

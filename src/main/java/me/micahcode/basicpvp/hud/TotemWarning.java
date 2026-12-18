@@ -12,7 +12,6 @@ import net.minecraft.world.item.Items;
 public final class TotemWarning extends HudElement {
     private static final Component EMPTY_HAND = Component.translatable("basicpvp.totem.emptyHand");
     private static final Component LAST = Component.translatable("basicpvp.totem.last");
-    private static final Component NONE = Component.translatable("basicpvp.totem.none");
     private static final long EMPTY_HAND_MS = 15_000;
     private static final long INFO_MS = 3_000;
 
@@ -34,8 +33,8 @@ public final class TotemWarning extends HudElement {
         if (FightTracker.ownPopAt() == 0 || sincePop > EMPTY_HAND_MS) return false;
         boolean held = player.getMainHandItem().is(Items.TOTEM_OF_UNDYING) || player.getOffhandItem().is(Items.TOTEM_OF_UNDYING);
         int count = HudElements.count(player, Items.TOTEM_OF_UNDYING);
-        text = count == 0 ? NONE : held ? LAST : EMPTY_HAND;
-        return count > 0 && !held || count <= 1 && sincePop < INFO_MS;
+        text = held ? LAST : EMPTY_HAND;
+        return count > 0 && !held || count == 1 && sincePop < INFO_MS;
     }
 
     @Override

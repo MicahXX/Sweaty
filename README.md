@@ -2,13 +2,13 @@ The PvP basics in one mod, with one settings menu and live previews. Client-side
 
 ## Features
 
-| | |
+| Feature | What it does |
 |---|---|
-| **Shield status** | Shields turn red when an axe disables them and fade back to green, yours and everyone else's |
+| **Shield status** | Shields turn red when an axe disables them and go over yellow back to green, yours and everyone else's |
 | **Fight recap** | Damage, hits, totems and health left after a fight, for you and your opponent * |
-| **Totem tracker** | Your totems, pops on both sides and a warning when there's no totem in your hand |
+| **Totem pops** | How many totems a player popped, right in their name tag, and a warning when there's none in your hand |
 | **Damage numbers** | What you deal and take * |
-| **Crosshair** | 16 shapes or **draw your own**, with another color and shape when your hit would reach |
+| **Crosshair** | 16 shapes in any color and size, or **draw your own**. Can change when your hit would reach |
 | **Hitboxes** | Your own colors and line width with `F3 + B`, red when the target is in reach |
 | **HUDs** | Armor, arrows, potions and any items you choose, drag them anywhere |
 | **Effect timers** | Time and level right on the effect icons |
@@ -19,7 +19,7 @@ The PvP basics in one mod, with one settings menu and live previews. Client-side
 
 ## Presets
 
-| Style | |
+| Preset | What you get |
 |---|---|
 | **Popular** | The default |
 | **Creator's choice** | Very low fire, small shield and totem, colored crosshair |
@@ -37,8 +37,28 @@ Choose what you play, like Sword, Crystal, Mace or UHC, and you only see the HUD
 - Other players' shields are timed from the break sound, 5 seconds like a normal axe hit.
 - Some servers hide other players' health, so the damage you deal can't be shown there.
 
+## For servers
+
+Server owners can turn features off for their players with the [WalksyLibControl](https://modrinth.com/plugin/walksylibcontrol) plugin. Servers that already block other players' shields in Shield Statuses with it block them here too.
+
+```
+/wlcontrol disable basicpvp other-player-shields
+```
+
+| Feature | Turns off |
+|---|---|
+| `other-player-shields` | Shield colors of other players |
+| `reach-indicator` | Crosshair and hitbox color when your hit would reach |
+| `hitboxes` | Better hitboxes, the normal `F3 + B` ones stay |
+| `damage-numbers` | The damage you deal |
+| `fight-recap` | The fight recap |
+| `enemy-totem-pops` | Your opponent's totem pops |
+
+Leave the feature out to turn off all six.
+
 ## Requirements
 
+<a href="https://modrinth.com/mod/fabric-api"><img src="https://img.shields.io/badge/Fabric_API-242424?style=for-the-badge&logo=modrinth&logoColor=E5B95C" alt="Fabric API"></a>
 <a href="https://github.com/MicahXX/SoloConfigLib"><img src="https://img.shields.io/badge/SCL-242424?style=for-the-badge&logo=github&logoColor=E5B95C" alt="SCL"></a>
 
 Optional: <a href="https://modrinth.com/mod/modmenu"><img src="https://img.shields.io/badge/Mod_Menu-242424?style=for-the-badge&logo=modrinth&logoColor=E5B95C" alt="Mod Menu"></a>
