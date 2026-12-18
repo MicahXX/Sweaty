@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "me.micahcode.basicpvp.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "BannerRendererMixin",
+    "ClientPacketListenerMixin",
+    "DebugRendererMixin",
+    "EntityHitboxDebugRendererMixin",
+    "GuiMixin",
+    "ItemInHandRendererMixin",
+    "ItemStackMixin",
+    "LivingEntityMixin",
+    "MinecraftMixin",
+    "PlayerItemInHandLayerMixin",
+    "ScreenEffectRendererMixin",
+    "ShieldSpecialRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

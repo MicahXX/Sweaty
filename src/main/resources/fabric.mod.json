@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "basicpvp",
+  "version": "${version}",
+  "name": "BasicPvP",
+  "description": "The PvP basics in one mod: shield status, effect timers, food info, armor and item HUDs, crosshair and hitbox colors, fight recaps, smaller shields and totems, and less clutter.",
+  "authors": [
+    "micahcode"
+  ],
+  "license": "MIT",
+  "icon": "assets/basicpvp/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "soloconfiglib": [
+      "me.micahcode.basicpvp.BasicPvPConfig::CONFIG"
+    ]
+  },
+  "mixins": [
+    "basicpvp.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader}",
+    "minecraft": "${minecraft}",
+    "java": ">=${java}",
+    "soloconfiglib": ">=${scl}"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
