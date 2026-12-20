@@ -1,22 +1,23 @@
 {
   "schemaVersion": 1,
-  "id": "basicpvp",
+  "id": "sweaty",
   "version": "${version}",
-  "name": "BasicPvP",
-  "description": "The PvP basics in one mod: shield status, effect timers, food info, armor and item HUDs, crosshair and hitbox colors, fight recaps, smaller shields and totems, and less clutter.",
+  "name": "Sweaty",
+  "description": "All your PvP mods in one, rebuilt and improved: shield status, totem pops, effect timers, food info, crosshairs, hitboxes, armor HUD, fight recaps and more.",
   "authors": [
     "micahcode"
   ],
   "license": "MIT",
-  "icon": "assets/basicpvp/icon.png",
+  "icon": "assets/sweaty/icon.png",
   "environment": "client",
   "entrypoints": {
     "soloconfiglib": [
-      "me.micahcode.basicpvp.BasicPvPConfig::CONFIG"
+      "me.micahcode.sweaty.SweatyConfig::CONFIG"
     ]
   },
   "mixins": [
-    "basicpvp.mixins.json"
+    "sweaty.mixins.json",
+    "sweaty.fabric.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=${loader}",

@@ -19,9 +19,9 @@ stonecutter {
             for (loader in loaders) version("$version-$loader", version).buildscript("build.$loader.gradle.kts")
         }
 
-        match("1.21.11", "fabric")
+        for (version in listOf("1.21.11", "26.1.2", "26.2", "26.3", "26.4")) match(version, "fabric", "neoforge")
         vcsVersion = "1.21.11-fabric"
     }
 }
 
-rootProject.name = "BasicPvP"
+rootProject.name = "Sweaty"

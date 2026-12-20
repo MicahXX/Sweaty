@@ -1,1 +1,1 @@
-- First release, for Fabric 1.21.11
+- First release

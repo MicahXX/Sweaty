@@ -1,0 +1,32 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "sweaty"
+version = "${version}"
+displayName = "Sweaty"
+logoFile = "assets/sweaty/icon.png"
+iconFile = "assets/sweaty/icon.png"
+authors = "micahcode"
+description = '''All your PvP mods in one, rebuilt and improved: shield status, totem pops, effect timers, food info, crosshairs, hitboxes, armor HUD, fight recaps and more.'''
+
+[[mixins]]
+config = "sweaty.mixins.json"
+
+[modproperties.sweaty]
+soloconfiglib = "me.micahcode.sweaty.SweatyConfig::CONFIG"
+
+[[dependencies.sweaty]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft}"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.sweaty]]
+modId = "soloconfiglib"
+type = "required"
+versionRange = "[${scl},)"
+ordering = "AFTER"
+side = "CLIENT"
