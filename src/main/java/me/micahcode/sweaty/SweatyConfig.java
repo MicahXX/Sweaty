@@ -7,6 +7,7 @@ import me.micahcode.sweaty.config.Labels;
 import me.micahcode.sweaty.config.PresetRow;
 import me.micahcode.sweaty.config.Presets;
 import me.micahcode.sweaty.config.Previews;
+import me.micahcode.sweaty.hud.LowArmorSound;
 import me.micahcode.sweaty.hud.HudEditScreen;
 import me.micahcode.sweaty.hud.HudElements;
 import me.micahcode.sweaty.hud.Place;
@@ -24,6 +25,7 @@ import me.micahcode.soloconfiglib.api.option.ColorOption;
 import me.micahcode.soloconfiglib.api.option.CustomOption;
 import me.micahcode.soloconfiglib.api.option.ListOption;
 import me.micahcode.soloconfiglib.api.option.NumberOption;
+import me.micahcode.soloconfiglib.api.option.TextOption;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -78,6 +80,8 @@ public final class SweatyConfig {
     private static final Category PRESETS = CONFIG.category("presets").name(Labels.item("nether_star", "category.presets"));
     private static final Group STYLE_PRESETS = PRESETS.group("stylePresets");
     private static final Group MODE_PRESETS = PRESETS.group("modePresets");
+    /** Some modes need the same HUDs, this tells them apart. */
+    public static final TextOption GAMEMODE = MODE_PRESETS.text("gamemodeChosen", "").visibleWhen(() -> false);
     private static final Group OWN_PRESETS = PRESETS.group("ownPresets");
     /** Stays on while the player picked custom, even before anything is changed. */
     public static final BooleanOption CUSTOM_PRESET = OWN_PRESETS.toggle("customPreset", false).visibleWhen(() -> false);
@@ -137,6 +141,9 @@ public final class SweatyConfig {
     public static final ChoiceOption<ArmorText> ARMOR_TEXT = ARMOR_HUD.choice("armorText", ArmorText.AMOUNT);
     public static final BooleanOption ARMOR_STACKED = ARMOR_HUD.toggle("armorStacked", false);
     public static final NumberOption<Integer> ARMOR_WARN = ARMOR_HUD.slider("armorWarn", 15, 0, 50).unit("%");
+    public static final BooleanOption ARMOR_SOUND = ARMOR_HUD.toggle("armorSound", true);
+    public static final ChoiceOption<LowArmorSound.Sound> ARMOR_SOUND_TYPE = ARMOR_HUD.choice("armorSoundType", LowArmorSound.Sound.ARMOR)
+            .visibleWhen(ARMOR_SOUND::pending);
     public static final ChoiceOption<HotbarSide> ARMOR_SIDE = ARMOR_HUD.choice("armorSide", HotbarSide.LEFT);
     public static final Place ARMOR = place(ARMOR_HUD, "armor", ARMOR_ENABLED, 0.2, 1.0, () -> ARMOR_SIDE.pending() == HotbarSide.LEFT);
     private static final Group ARROWS_HUD = HUD.group("arrowsHud");
@@ -203,7 +210,7 @@ public final class SweatyConfig {
 
     private static final Category CLUTTER = CONFIG.category("clutter").name(Labels.item("blaze_powder", "category.clutter"));
     private static final Group FIRE = CLUTTER.group("fire");
-    public static final NumberOption<Double> FIRE_HEIGHT = FIRE.slider("fireHeight", 0.25, 0.0, 1.0).step(0.05).percent();
+    public static final NumberOption<Double> FIRE_HEIGHT = FIRE.slider("fireHeight", 0.1, 0.0, 1.0).step(0.05).percent();
     public static final NumberOption<Double> FIRE_OPACITY = FIRE.slider("fireOpacity", 1.0, 0.1, 1.0).step(0.05).percent();
     private static final Group PARTICLES = CLUTTER.group("particles");
     public static final ChoiceOption<HideParticles> POTION_PARTICLES = PARTICLES.choice("potionParticles", HideParticles.HIDE_OWN);
@@ -223,6 +230,7 @@ public final class SweatyConfig {
                     (context, button) -> preset.apply(context)));
         }
         MODE_PRESETS.add(new PresetRow("gamemode", "compass_00", () -> false, Gamemode::label, Gamemode::choose));
+        ARMOR_HUD.button("armorSoundTry", context -> LowArmorSound.play()).label(Component.translatable("sweaty.play")).visibleWhen(ARMOR_SOUND::pending);
         OWN_PRESETS.button("savePreset", Presets::saveOwn).label(Component.translatable("sweaty.save"));
         OWN_PRESETS.button("loadPreset", Presets::loadOwn).label(Component.translatable("sweaty.use"));
         OWN_PRESETS.button("deletePreset", Presets::deleteOwn).label(Component.translatable("sweaty.preset.delete"));

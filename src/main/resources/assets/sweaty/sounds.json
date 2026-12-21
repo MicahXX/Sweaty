@@ -1,0 +1,9 @@
+{
+  "low_armor": {
+    "category": "player",
+    "subtitle": "sweaty.subtitle.lowArmor",
+    "sounds": [
+      "sweaty:low_armor"
+    ]
+  }
+}

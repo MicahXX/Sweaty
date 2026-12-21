@@ -48,6 +48,7 @@ public enum Gamemode {
 
     private void apply(ControlContext context) {
         context.batch(() -> {
+            SweatyConfig.GAMEMODE.setPending(name());
             SweatyConfig.ARMOR.enabled().setPending(true);
             SweatyConfig.ARROWS.enabled().setPending(arrows);
             SweatyConfig.POTIONS.enabled().setPending(potions);
@@ -61,7 +62,8 @@ public enum Gamemode {
     }
 
     private boolean isSelected() {
-        return SweatyConfig.ARMOR.enabled().pending()
+        return SweatyConfig.GAMEMODE.pending().equals(name())
+                && SweatyConfig.ARMOR.enabled().pending()
                 && SweatyConfig.ARROWS.enabled().pending() == arrows
                 && SweatyConfig.POTIONS.enabled().pending() == potions
                 && SweatyConfig.ITEMS.enabled().pending() == !items.isEmpty()

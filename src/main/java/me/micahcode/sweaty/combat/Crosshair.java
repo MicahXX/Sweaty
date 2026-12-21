@@ -15,6 +15,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ProjectileItem;
 import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.phys.HitResult;
@@ -90,6 +91,7 @@ public final class Crosshair {
     }
 
     private static boolean isAimed(ItemStack stack) {
-        return stack.getItem() instanceof ProjectileWeaponItem || stack.getItem() instanceof ProjectileItem;
+        return stack.getItem() instanceof ProjectileWeaponItem || stack.getItem() instanceof ProjectileItem
+                || stack.is(Items.ENDER_PEARL) || stack.is(Items.ENDER_EYE) || stack.is(Items.FISHING_ROD);
     }
 }

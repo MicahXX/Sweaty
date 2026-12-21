@@ -37,7 +37,7 @@ public enum Presets {
         @Override
         void fill() {
             hands(0.6, 0.4, 0.2);
-            fire(0.15, 0.8);
+            fire(0.05, 0.8);
             put(SweatyConfig.TOTEM_PARTICLES, HideParticles.HIDE_OWN);
             items(Items.GOLDEN_APPLE, Items.ENDER_PEARL, Items.END_CRYSTAL);
             put(SweatyConfig.CROSSHAIR_CHARGE, true);
@@ -47,7 +47,7 @@ public enum Presets {
         @Override
         void fill() {
             hands(0.5, 0.35, 0);
-            fire(0.15, 0.7);
+            fire(0.05, 0.7);
             put(SweatyConfig.TOTEM_PARTICLES, HideParticles.HIDE_ALL);
             put(SweatyConfig.ARMOR.enabled(), false);
             put(SweatyConfig.ARROWS.enabled(), false);
@@ -123,10 +123,10 @@ public enum Presets {
         return a instanceof Double x && b instanceof Double y ? Math.abs(x - y) < 1e-6 : a.equals(b);
     }
 
-    /** Whether other mods go first isn't a matter of taste, and a drawn crosshair would be lost, so presets leave those alone. */
+    /** Whether other mods go first isn't a matter of taste, and a drawn crosshair would be lost, so presets leave those alone, and the mode too. */
     private static List<AbstractOption<?, ?>> options() {
         return SweatyConfig.CONFIG.options().stream()
-                .<AbstractOption<?, ?>>filter(option -> option != SweatyConfig.OTHER_MODS_FIRST && option != SweatyConfig.CUSTOM_PRESET
+                .<AbstractOption<?, ?>>filter(option -> option != SweatyConfig.OTHER_MODS_FIRST && option != SweatyConfig.CUSTOM_PRESET && option != SweatyConfig.GAMEMODE
                         && option != SweatyConfig.CROSSHAIR_DRAWING).toList();
     }
 

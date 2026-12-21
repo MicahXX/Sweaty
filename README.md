@@ -10,7 +10,7 @@ All your PvP mods in one, rebuilt and improved, with one settings menu and live 
 | **Damage numbers** | What you deal and take * |
 | **Crosshair** | 16 shapes in any color and size, or **draw your own**. Changes color when your hit would reach |
 | **Hitboxes** | Your own colors and line width with `F3 + B`, red when the target is in reach |
-| **HUDs** | Armor, arrows, potions and any items you choose, drag them anywhere |
+| **HUDs** | Armor, arrows, potions and any items you choose, drag them anywhere. A sound when your armor gets low |
 | **Effect timers** | Time and level right on the effect icons |
 | **Food info** | Saturation, and what the food in your hand gives you |
 | **Less clutter** | Smaller shield and totem, lower fire, fewer particles and explosions |
@@ -67,15 +67,19 @@ Optional: <a href="https://modrinth.com/mod/modmenu"><img src="https://img.shiel
 
 ## Credits
 
-Sweaty is written from scratch, but these mods had the ideas first. Check them out:
+Sweaty is not a fork. All of its code and pictures are made from scratch, and no code is copied from the mods below. They had the ideas first, and all of them are open source:
 
-| Mod | By | Idea |
-|---|---|---|
-| [Shield Statuses](https://modrinth.com/mod/shield-statuses) | Walksy | Shield colors |
-| [Status Effect Timer](https://modrinth.com/mod/statuseffecttimer) | magicus | Effect timers |
-| [AppleSkin](https://modrinth.com/mod/appleskin) | squeek502 | Food info |
-| [uku's Armor HUD](https://modrinth.com/mod/ukus-armor-hud) | uku, original by BerdinskiyBear | Armor in hotbar slots |
-| [Dynamic Crosshair](https://modrinth.com/mod/dynamiccrosshair) | Crendgrim | Crosshair that reacts to your target |
-| [Combat Hitboxes](https://modrinth.com/mod/combat-hitboxes) | sootysplash | Hitbox colors |
+| Mod | By | License | What Sweaty does differently |
+|---|---|---|---|
+| [Shield Statuses](https://modrinth.com/mod/shield-statuses) | Walksy | MIT | Shields go from red over yellow back to green instead of only red, with color strength, banner shields and a countdown for your own |
+| [Status Effect Timer](https://modrinth.com/mod/statuseffecttimer) | magicus | LGPL-3.0 | Time and level inside the icon, a warning color when an effect runs out, and works with NoRisk Client |
+| [AppleSkin](https://modrinth.com/mod/appleskin) | squeek502 | Unlicense | Only a small part of it: saturation, and what the food in your hand gives |
+| [uku's Armor HUD](https://modrinth.com/mod/ukus-armor-hud) | uku, original by BerdinskiyBear | MIT | Durability as amount, percent or bar, a pulsing warning, can be moved, plus HUDs for arrows, potions and items |
+| [Dynamic Crosshair](https://modrinth.com/mod/dynamiccrosshair) | Crendgrim | LGPL-3.0 | 16 shapes, any color and size, draw your own, and a color and shape when your hit would reach |
+| [Combat Hitboxes](https://modrinth.com/mod/combat-hitboxes) | sootysplash | Apache-2.0 | Own colors and line width, and red when the target is in reach |
+
+The low armor sound is from [Durability Viewer](https://modrinth.com/mod/durabilityviewer) by Guntram Blohm (MIT), the same one uku's Armor HUD uses.
+
+Not in any of them: presets, one settings menu for everything, the fight recap, totem pops in the name tag, damage numbers, smaller shield and totem, lower fire, and switches for servers.
 
 Developed by [micahcode](https://github.com/MicahXX). You are free to include this mod in any modpack.

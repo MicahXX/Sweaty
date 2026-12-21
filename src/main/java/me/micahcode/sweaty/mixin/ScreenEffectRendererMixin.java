@@ -51,7 +51,8 @@ abstract class ScreenEffectRendererMixin {
 
     @Unique
     private static float sweaty$fireDrop() {
-        return (1 - SweatyConfig.FIRE_HEIGHT.get().floatValue()) * 0.5f;
+        // moved down further, the flames would be off screen well before 0%
+        return (1 - SweatyConfig.FIRE_HEIGHT.get().floatValue()) * 0.37f;
     }
 
     //? if <26.3 {

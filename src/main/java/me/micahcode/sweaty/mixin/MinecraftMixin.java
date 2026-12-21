@@ -1,6 +1,7 @@
 package me.micahcode.sweaty.mixin;
 
 import me.micahcode.sweaty.fight.FightTracker;
+import me.micahcode.sweaty.hud.LowArmorSound;
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -12,5 +13,6 @@ abstract class MinecraftMixin {
     @Inject(method = "tick", at = @At("TAIL"))
     private void sweaty$tick(CallbackInfo ci) {
         FightTracker.tick();
+        LowArmorSound.tick();
     }
 }
