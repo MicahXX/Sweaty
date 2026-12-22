@@ -1,1 +1,7 @@
-- First release
+- Added Minecraft 26.1 to 26.4, NeoForge and Quilt
+- Added a sound when your armor is about to break, with 7 sounds to choose from
+- Fire is lower by default, and at low heights you still see a small flame
+- The shield countdown and the totem warning are now off by default
+- The settings menu is now blue
+- Fixed the crosshair hiding while you hold an ender pearl, eye of ender or fishing rod
+- Fixed "What do you play?" showing Axe before you picked anything
